@@ -23,6 +23,6 @@ Permite las acciones de agregar, obtener, editar, eliminar y filtrar.
 
 <h2>Endpoints de la API</h2>
 <hr/>
-<b>GET</b> -> '/v1/api/recetas'
-<b>GET by ID</b> -> '/v1/api/recetas/{id}'
-<b>POST</b> -> '/v1/api/recetas/crear'
+<b>GET</b> -> '/v1/api/recetas' <br/>
+<b>GET by ID</b> -> '/v1/api/recetas/{id}' <br/>
+<b>POST</b> -> '/v1/api/recetas/crear' <br/>
