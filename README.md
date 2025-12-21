@@ -17,8 +17,9 @@ Permite las acciones de agregar, obtener, editar, eliminar y filtrar.
 <hr/>
 <ol>
   <li>Clonar repositorio<br/>
-       ```bash
-   git clone https://github.com/usuario/recetas-corazon-azucar.git
+      <i>
+             git clone https://github.com/usuario/recetas-corazon-azucar.git
+      </i>
   </li>
   <li>Configura la base de datos en <i>application.properties</i></li>
   <li>Ejecuta la app</li>
@@ -44,3 +45,4 @@ Permite las acciones de agregar, obtener, editar, eliminar y filtrar.
   "dificultadReceta": "facil",
   "fotoReceta": "https://ejemplo.com/foto.jpg"
 }
+
