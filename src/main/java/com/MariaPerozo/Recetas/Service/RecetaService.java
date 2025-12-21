@@ -2,7 +2,6 @@ package com.MariaPerozo.Recetas.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -41,16 +40,14 @@ public class RecetaService {
 		RecetaEntity entity = mapping.fromDTOtoEntity(dto);
 		entity = repo.save(entity); 
 		
-		RecetaDTO response = mapping.fromEntityToDTO(entity);
-		return response; 
+		return mapping.fromEntityToDTO(entity);
 	}
 	
 	public RecetaDTO getRecetaByTitulo(String titulo) {
-		RecetaEntity entity = repo.findByTitulo(titulo); 
+		RecetaEntity entity = repo.findByTituloReceta(titulo); 
 		
 		if (entity == null) return null;
-		RecetaDTO dto = mapping.fromEntityToDTO(entity); 
-		return dto; 
+		return mapping.fromEntityToDTO(entity); 
 	}
 	
 	public RecetaDTO getRecetaById(Long id) {
@@ -59,4 +56,59 @@ public class RecetaService {
 	    return mapping.fromEntityToDTO(entity);
 	}
 
+	public RecetaDTO putRecetaById(RecetaDTO dto) {
+	    RecetaEntity entity = repo.findById(dto.getIdReceta()).orElse(null); 
+	    if (entity == null) return null; 
+	    
+	    entity.setTituloReceta(dto.getTituloReceta());
+	    entity.setIngredientesReceta(dto.getIngredientesReceta());
+	    entity.setDescReceta(dto.getDescReceta());
+	    entity.setIdiomaReceta(dto.getIdiomaReceta());
+	    entity.setEtiquetasReceta(dto.getEtiquetasReceta());
+	    entity.setDificultadReceta(dto.getDificultadReceta());
+	    entity.setFotoReceta(dto.getFotoReceta());
+	    
+	    
+	    entity = repo.save(entity);
+	    
+	    return mapping.fromEntityToDTO(entity);
+	}
+	
+	
+	public RecetaDTO deleteRecetaById(Long id) {
+		RecetaEntity entity = repo.findById(id).orElse(null); 
+		if(entity == null) return null; 
+		
+		repo.deleteById(id);
+		
+		return mapping.fromEntityToDTO(entity); 
+	}
+	
+	public List<RecetaDTO> filtrarRecetas(String etiquetas, String dificultad, String idioma) {
+	    List<RecetaEntity> recetas = repo.findAll(); 
+
+	    if(etiquetas != null && !etiquetas.isEmpty()) {
+	        recetas = recetas.stream()
+	                .filter(r -> r.getEtiquetasReceta().contains(etiquetas))
+	                .toList();
+	    }
+
+	    if(dificultad != null && !dificultad.isEmpty()) {
+	        recetas = recetas.stream()
+	                .filter(r -> r.getDificultadReceta().equalsIgnoreCase(dificultad))
+	                .toList();
+	    }
+
+	    if(idioma != null && !idioma.isEmpty()) {
+	        recetas = recetas.stream()
+	                .filter(r -> r.getIdiomaReceta().equalsIgnoreCase(idioma))
+	                .toList();
+	    }
+
+	    return recetas.stream()
+	            .map(mapping::fromEntityToDTO)
+	            .toList();
+	}
+
+	
 }

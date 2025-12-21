@@ -19,52 +19,52 @@ public class RecetaValidator implements Validator {
         RecetaDTO dto = (RecetaDTO) target;
 
         // Título
-        if (dto.getTitulo_receta() == null || dto.getTitulo_receta().trim().isEmpty()) {
-            errors.rejectValue("titulo_receta", "titulo.empty", "El título no puede estar vacío");
-        } else if (dto.getTitulo_receta().length() < 3) {
-            errors.rejectValue("titulo_receta", "titulo.tooShort", "El título debe tener al menos 3 caracteres");
-        } else if (dto.getTitulo_receta().length() > 100) {
-            errors.rejectValue("titulo_receta", "titulo.tooLong", "El título no puede superar los 100 caracteres");
+        if (dto.getTituloReceta() == null || dto.getTituloReceta().trim().isEmpty()) {
+            errors.rejectValue("tituloReceta", "titulo.empty", "El título no puede estar vacío");
+        } else if (dto.getTituloReceta().length() < 3) {
+            errors.rejectValue("tituloReceta", "titulo.tooShort", "El título debe tener al menos 3 caracteres");
+        } else if (dto.getTituloReceta().length() > 100) {
+            errors.rejectValue("tituloReceta", "titulo.tooLong", "El título no puede superar los 100 caracteres");
         }
 
         // Descripción
-        if (dto.getDesc_receta() == null || dto.getDesc_receta().trim().isEmpty()) {
-            errors.rejectValue("desc_receta", "desc.empty", "La descripción no puede estar vacía");
-        } else if (dto.getDesc_receta().length() < 10) {
-            errors.rejectValue("desc_receta", "desc.tooShort", "La descripción debe tener al menos 10 caracteres");
-        } else if (dto.getDesc_receta().length() > 2000) {
-            errors.rejectValue("desc_receta", "desc.tooLong", "La descripción no puede superar los 2000 caracteres");
+        if (dto.getDescReceta() == null || dto.getDescReceta().trim().isEmpty()) {
+            errors.rejectValue("descReceta", "desc.empty", "La descripción no puede estar vacía");
+        } else if (dto.getDescReceta().length() < 10) {
+            errors.rejectValue("descReceta", "desc.tooShort", "La descripción debe tener al menos 10 caracteres");
+        } else if (dto.getDescReceta().length() > 2000) {
+            errors.rejectValue("descReceta", "desc.tooLong", "La descripción no puede superar los 2000 caracteres");
         }
 
         // Ingredientes
-        if (dto.getIngredientes_receta() == null || dto.getIngredientes_receta().trim().isEmpty()) {
-            errors.rejectValue("ingredientes_receta", "ingredientes.empty", "Los ingredientes no pueden estar vacíos");
-        } else if (dto.getIngredientes_receta().length() > 1000) {
-            errors.rejectValue("ingredientes_receta", "ingredientes.tooLong", "Los ingredientes no pueden superar los 1000 caracteres");
+        if (dto.getIngredientesReceta() == null || dto.getIngredientesReceta().trim().isEmpty()) {
+            errors.rejectValue("ingredientesReceta", "ingredientes.empty", "Los ingredientes no pueden estar vacíos");
+        } else if (dto.getIngredientesReceta().length() > 1000) {
+            errors.rejectValue("ingredientesReceta", "ingredientes.tooLong", "Los ingredientes no pueden superar los 1000 caracteres");
         }
 
         // Dificultad
-        if (dto.getDificultad_receta() == null || dto.getDificultad_receta().trim().isEmpty()) {
-            errors.rejectValue("dificultad_receta", "dificultad.empty", "La dificultad no puede estar vacía");
-        } else if (!dto.getDificultad_receta().toLowerCase().trim().matches("(?i)facil|media|dificil")) {
-            errors.rejectValue("dificultad_receta", "dificultad.invalid", "La dificultad debe ser: fácil, media o difícil");
+        if (dto.getDificultadReceta() == null || dto.getDificultadReceta().trim().isEmpty()) {
+            errors.rejectValue("dificultadReceta", "dificultad.empty", "La dificultad no puede estar vacía");
+        } else if (!dto.getDificultadReceta().toLowerCase().trim().matches("(?i)facil|media|dificil")) {
+            errors.rejectValue("dificultadReceta", "dificultad.invalid", "La dificultad debe ser: fácil, media o difícil");
         }
 
         // Etiquetas (opcional, pero no muy largas)
-        if (dto.getEtiquetas_receta() != null && dto.getEtiquetas_receta().length() > 200) {
-            errors.rejectValue("etiquetas_receta", "etiquetas.tooLong", "Las etiquetas no pueden superar los 200 caracteres");
+        if (dto.getEtiquetasReceta() != null && dto.getEtiquetasReceta().length() > 200) {
+            errors.rejectValue("etiquetasReceta", "etiquetas.tooLong", "Las etiquetas no pueden superar los 200 caracteres");
         }
 
         // Idioma
-        if (dto.getIdioma_receta() == null || dto.getIdioma_receta().trim().isEmpty()) {
-            errors.rejectValue("idioma_receta", "idioma.empty", "El idioma no puede estar vacío");
-        } else if (dto.getIdioma_receta().length() > 20) {
-            errors.rejectValue("idioma_receta", "idioma.tooLong", "El idioma no puede superar los 20 caracteres");
+        if (dto.getIdiomaReceta() == null || dto.getIdiomaReceta().trim().isEmpty()) {
+            errors.rejectValue("idiomaReceta", "idioma.empty", "El idioma no puede estar vacío");
+        } else if (dto.getIdiomaReceta().length() > 20) {
+            errors.rejectValue("idiomaReceta", "idioma.tooLong", "El idioma no puede superar los 20 caracteres");
         }
 
         // Foto (opcional)
-        if (dto.getFoto_receta() != null && dto.getFoto_receta().length() > 255) {
-            errors.rejectValue("foto_receta", "foto.tooLong", "La URL de la foto no puede superar los 255 caracteres");
+        if (dto.getFotoReceta() != null && dto.getFotoReceta().length() > 255) {
+            errors.rejectValue("fotoReceta", "foto.tooLong", "La URL de la foto no puede superar los 255 caracteres");
         }
     }
 }

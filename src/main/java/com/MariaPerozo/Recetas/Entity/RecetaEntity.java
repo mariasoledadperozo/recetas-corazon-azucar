@@ -8,130 +8,78 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
-@Entity (name = "receta")
-@Table (name = "recetas")
+@Entity(name = "receta")
+@Table(name = "recetas")
 public class RecetaEntity {
-	
-	@Column (name = "id_receta")
-	@Id 
-	@GeneratedValue (strategy = GenerationType.IDENTITY)
-	private Long id_receta;
-	
-	@Column (name = "titulo_receta")
-	@NotBlank (message = "El titulo no puede estar vacio")
-	private String titulo_receta; 
-	
-	@Column (name = "ingredientes_receta")
-	@NotBlank (message = "Los ingredientes no pueden estar vacios")
-	private String ingredientes_receta; 
-	
-	@Column (name = "desc_receta")
-	@NotBlank(message = "La descripcion no puede estar vacia")
-	private String desc_receta;
-	
-	@Column (name = "idioma_receta")
-	@NotBlank(message = "El idioma no puede estar vacio")
-	private String idioma_receta; 
-	
-	@Column (name = "etiquetas_receta")
-	@NotBlank(message = "La etiquetas no pueden estar vacias")
-	private String etiquetas_receta;
-	
-	@Column (name = "dificultad_receta")
-	@NotBlank(message = "La dificultad no puede estar vacia")
-	private String dificultad_receta;
-	
-	@Column (name = "foto_receta")
-	@NotBlank (message = "La foto no puede estar vacia")
-	private String foto_receta;
-	
-	public RecetaEntity() {
-	}
 
-	public RecetaEntity(long id_receta, @NotBlank(message = "El titulo no puede estar vacio") String titulo_receta,
-			@NotBlank(message = "Los ingredientes no pueden estar vacios") String ingredientes_receta,
-			@NotBlank(message = "La descripcion no puede estar vacia") String desc_receta,
-			@NotBlank(message = "El idioma no puede estar vacio") String idioma_receta,
-			@NotBlank(message = "La etiquetas no pueden estar vacias") String etiquetas_receta,
-			@NotBlank(message = "La dificultad no puede estar vacia") String dificultad_receta,
-			@NotBlank(message = "La foto no puede estar vacia") String foto_receta) {
-		this.id_receta = id_receta;
-		this.titulo_receta = titulo_receta;
-		this.ingredientes_receta = ingredientes_receta;
-		this.desc_receta = desc_receta;
-		this.idioma_receta = idioma_receta;
-		this.etiquetas_receta = etiquetas_receta;
-		this.dificultad_receta = dificultad_receta;
-		this.foto_receta = foto_receta;
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_receta")
+    private Long idReceta;
 
-	public long getId_receta() {
-		return id_receta;
-	}
+    @NotBlank(message = "El titulo no puede estar vacio")
+    @Column(name = "titulo_receta")
+    private String tituloReceta;
 
-	public void setId_receta(long id_receta) {
-		this.id_receta = id_receta;
-	}
+    @NotBlank(message = "Los ingredientes no pueden estar vacios")
+    @Column(name = "ingredientes_receta")
+    private String ingredientesReceta;
 
-	public String getTitulo_receta() {
-		return titulo_receta;
-	}
+    @NotBlank(message = "La descripcion no puede estar vacia")
+    @Column(name = "desc_receta")
+    private String descReceta;
 
-	public void setTitulo_receta(String titulo_receta) {
-		this.titulo_receta = titulo_receta;
-	}
+    @NotBlank(message = "El idioma no puede estar vacio")
+    @Column(name = "idioma_receta")
+    private String idiomaReceta;
 
-	public String getIngredientes_receta() {
-		return ingredientes_receta;
-	}
+    @NotBlank(message = "Las etiquetas no pueden estar vacias")
+    @Column(name = "etiquetas_receta")
+    private String etiquetasReceta;
 
-	public void setIngredientes_receta(String ingredientes_receta) {
-		this.ingredientes_receta = ingredientes_receta;
-	}
+    @NotBlank(message = "La dificultad no puede estar vacia")
+    @Column(name = "dificultad_receta")
+    private String dificultadReceta;
 
-	public String getDesc_receta() {
-		return desc_receta;
-	}
+    @NotBlank(message = "La foto no puede estar vacia")
+    @Column(name = "foto_receta")
+    private String fotoReceta;
 
-	public void setDesc_receta(String desc_receta) {
-		this.desc_receta = desc_receta;
-	}
+    public RecetaEntity() {}
 
-	public String getIdioma_receta() {
-		return idioma_receta;
-	}
+    public RecetaEntity(Long idReceta, String tituloReceta, String ingredientesReceta, String descReceta,
+                        String idiomaReceta, String etiquetasReceta, String dificultadReceta, String fotoReceta) {
+        this.idReceta = idReceta;
+        this.tituloReceta = tituloReceta;
+        this.ingredientesReceta = ingredientesReceta;
+        this.descReceta = descReceta;
+        this.idiomaReceta = idiomaReceta;
+        this.etiquetasReceta = etiquetasReceta;
+        this.dificultadReceta = dificultadReceta;
+        this.fotoReceta = fotoReceta;
+    }
 
-	public void setIdioma_receta(String idioma_receta) {
-		this.idioma_receta = idioma_receta;
-	}
+    public Long getIdReceta() { return idReceta; }
+    public void setIdReceta(Long idReceta) { this.idReceta = idReceta; }
 
-	public String getEtiquetas_receta() {
-		return etiquetas_receta;
-	}
+    public String getTituloReceta() { return tituloReceta; }
+    public void setTituloReceta(String tituloReceta) { this.tituloReceta = tituloReceta; }
 
-	public void setEtiquetas_receta(String etiquetas_receta) {
-		this.etiquetas_receta = etiquetas_receta;
-	}
+    public String getIngredientesReceta() { return ingredientesReceta; }
+    public void setIngredientesReceta(String ingredientesReceta) { this.ingredientesReceta = ingredientesReceta; }
 
-	public String getDificultad_receta() {
-		return dificultad_receta;
-	}
+    public String getDescReceta() { return descReceta; }
+    public void setDescReceta(String descReceta) { this.descReceta = descReceta; }
 
-	public void setDificultad_receta(String dificultad_receta) {
-		this.dificultad_receta = dificultad_receta;
-	}
+    public String getIdiomaReceta() { return idiomaReceta; }
+    public void setIdiomaReceta(String idiomaReceta) { this.idiomaReceta = idiomaReceta; }
 
-	public String getFoto_receta() {
-		return foto_receta;
-	}
+    public String getEtiquetasReceta() { return etiquetasReceta; }
+    public void setEtiquetasReceta(String etiquetasReceta) { this.etiquetasReceta = etiquetasReceta; }
 
-	public void setFoto_receta(String foto_receta) {
-		this.foto_receta = foto_receta;
-	}
-	
-	
+    public String getDificultadReceta() { return dificultadReceta; }
+    public void setDificultadReceta(String dificultadReceta) { this.dificultadReceta = dificultadReceta; }
 
-	
-	
-
+    public String getFotoReceta() { return fotoReceta; }
+    public void setFotoReceta(String fotoReceta) { this.fotoReceta = fotoReceta; }
 }
