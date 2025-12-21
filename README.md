@@ -23,7 +23,7 @@ Permite las acciones de agregar, obtener, editar, eliminar y filtrar.
   </li>
   <li>Configura la base de datos en <i>application.properties</i></li>
   <li>
-          Ejecuta la app
+      Ejecuta la app<br/>
           <i>
               mvn spring-boot:run
           </i>
