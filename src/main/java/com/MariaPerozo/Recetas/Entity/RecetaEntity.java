@@ -15,35 +15,46 @@ public class RecetaEntity {
 	@Column (name = "id_receta")
 	@Id 
 	@GeneratedValue (strategy = GenerationType.IDENTITY)
-	private int id_receta;
+	private Long id_receta;
 	
 	@Column (name = "titulo_receta")
-	@NotBlank (message = "el titulo no puede estar vacio")
+	@NotBlank (message = "El titulo no puede estar vacio")
 	private String titulo_receta; 
 	
 	@Column (name = "ingredientes_receta")
+	@NotBlank (message = "Los ingredientes no pueden estar vacios")
 	private String ingredientes_receta; 
 	
 	@Column (name = "desc_receta")
+	@NotBlank(message = "La descripcion no puede estar vacia")
 	private String desc_receta;
 	
 	@Column (name = "idioma_receta")
+	@NotBlank(message = "El idioma no puede estar vacio")
 	private String idioma_receta; 
 	
 	@Column (name = "etiquetas_receta")
+	@NotBlank(message = "La etiquetas no pueden estar vacias")
 	private String etiquetas_receta;
 	
 	@Column (name = "dificultad_receta")
+	@NotBlank(message = "La dificultad no puede estar vacia")
 	private String dificultad_receta;
 	
 	@Column (name = "foto_receta")
+	@NotBlank (message = "La foto no puede estar vacia")
 	private String foto_receta;
 	
 	public RecetaEntity() {
 	}
 
-	public RecetaEntity(int id_receta, String titulo_receta, String ingredientes_receta, String desc_receta,
-			String idioma_receta, String etiquetas_receta, String dificultad_receta, String foto_receta) {
+	public RecetaEntity(long id_receta, @NotBlank(message = "El titulo no puede estar vacio") String titulo_receta,
+			@NotBlank(message = "Los ingredientes no pueden estar vacios") String ingredientes_receta,
+			@NotBlank(message = "La descripcion no puede estar vacia") String desc_receta,
+			@NotBlank(message = "El idioma no puede estar vacio") String idioma_receta,
+			@NotBlank(message = "La etiquetas no pueden estar vacias") String etiquetas_receta,
+			@NotBlank(message = "La dificultad no puede estar vacia") String dificultad_receta,
+			@NotBlank(message = "La foto no puede estar vacia") String foto_receta) {
 		this.id_receta = id_receta;
 		this.titulo_receta = titulo_receta;
 		this.ingredientes_receta = ingredientes_receta;
@@ -54,11 +65,11 @@ public class RecetaEntity {
 		this.foto_receta = foto_receta;
 	}
 
-	public int getId_receta() {
+	public long getId_receta() {
 		return id_receta;
 	}
 
-	public void setId_receta(int id_receta) {
+	public void setId_receta(long id_receta) {
 		this.id_receta = id_receta;
 	}
 
@@ -117,6 +128,9 @@ public class RecetaEntity {
 	public void setFoto_receta(String foto_receta) {
 		this.foto_receta = foto_receta;
 	}
+	
+	
+
 	
 	
 

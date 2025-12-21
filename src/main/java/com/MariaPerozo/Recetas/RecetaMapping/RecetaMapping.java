@@ -21,18 +21,19 @@ public class RecetaMapping {
 		return dto;
 	}
 
+	
 	public RecetaEntity fromDTOtoEntity(RecetaDTO dto) {
-		RecetaEntity entity = new RecetaEntity();
-		
-		entity.setId_receta(dto.getId_receta());
-		entity.setTitulo_receta(dto.getTitulo_receta());
-		entity.setIngredientes_receta(dto.getIngredientes_receta());
-		entity.setDesc_receta(dto.getDificultad_receta());
-		entity.setIdioma_receta(dto.getIdioma_receta());
-		entity.setEtiquetas_receta(dto.getEtiquetas_receta());
-		entity.setDificultad_receta(dto.getDificultad_receta());
-		entity.setFoto_receta(dto.getFoto_receta());
-		
-		return entity; 
+	    RecetaEntity entity = new RecetaEntity();
+
+	    entity.setTitulo_receta(dto.getTitulo_receta());
+	    entity.setIngredientes_receta(dto.getIngredientes_receta());
+	    entity.setDesc_receta(dto.getDesc_receta()); 
+	    entity.setIdioma_receta(dto.getIdioma_receta());
+	    entity.setEtiquetas_receta(dto.getEtiquetas_receta());
+	    entity.setDificultad_receta(dto.getDificultad_receta());
+	    entity.setFoto_receta(dto.getFoto_receta());
+
+	    return entity;
 	}
+	
 }

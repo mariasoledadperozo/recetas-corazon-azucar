@@ -1,0 +1,30 @@
+meta {
+  name: PostReceta
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/v1/api/recetas/crear
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id_receta": 1,
+    "titulo_receta": "Ensalada baja en sodio",
+    "desc_receta": "Paso a paso: 1. Lavar y cortar la lechuga...",
+    "ingredientes_receta": "Lechuga, tomate, pepino, aceite de oliva",
+    "dificultad_receta": "Facil",
+    "idioma_receta": "ES",
+    "etiquetas_receta": "hipertension,diabetes",
+    "foto_receta": "https://ejemplo.com/foto.jpg"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

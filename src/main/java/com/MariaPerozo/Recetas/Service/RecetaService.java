@@ -2,6 +2,7 @@ package com.MariaPerozo.Recetas.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -10,6 +11,7 @@ import com.MariaPerozo.Recetas.Entity.RecetaEntity;
 import com.MariaPerozo.Recetas.RecetaDTO.RecetaDTO;
 import com.MariaPerozo.Recetas.RecetaMapping.RecetaMapping;
 import com.MariaPerozo.Recetas.Repository.RecetaRepository;
+import com.MariaPerozo.Recetas.Validator.RecetaValidator;
 
 @Service
 public class RecetaService {
@@ -17,6 +19,9 @@ public class RecetaService {
 	@Autowired
 	RecetaRepository repo;
 
+	@Autowired
+	RecetaValidator validate; 
+	
 	RecetaMapping mapping = new RecetaMapping(); 
 	
 	public List<RecetaDTO> getAllRecetas(){
@@ -38,6 +43,20 @@ public class RecetaService {
 		
 		RecetaDTO response = mapping.fromEntityToDTO(entity);
 		return response; 
+	}
+	
+	public RecetaDTO getRecetaByTitulo(String titulo) {
+		RecetaEntity entity = repo.findByTitulo(titulo); 
+		
+		if (entity == null) return null;
+		RecetaDTO dto = mapping.fromEntityToDTO(entity); 
+		return dto; 
+	}
+	
+	public RecetaDTO getRecetaById(Long id) {
+	    RecetaEntity entity = repo.findById(id).orElse(null);
+	    if (entity == null) return null;
+	    return mapping.fromEntityToDTO(entity);
 	}
 
 }
