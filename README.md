@@ -22,7 +22,12 @@ Permite las acciones de agregar, obtener, editar, eliminar y filtrar.
       </i>
   </li>
   <li>Configura la base de datos en <i>application.properties</i></li>
-  <li>Ejecuta la app</li>
+  <li>
+          Ejecuta la app
+          <i>
+              mvn spring-boot:run
+          </i>
+  </li>
 </ol>
 
 <h2>Endpoints de la API</h2>
