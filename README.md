@@ -1,1 +1,1 @@
-<img width="239" height="28" alt="LogoRecetasCorazonyAzucar" src="https://github.com/user-attachments/assets/30798fdd-77d9-4ce5-bf9a-23d3b825042d" />
+<img width="2749" height="317" alt="Logo_Grande" src="https://github.com/user-attachments/assets/379f7e7d-013d-4bd0-aa91-055aadad2312" />
