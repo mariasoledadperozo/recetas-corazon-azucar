@@ -1,1 +1,1 @@
-# recetas-corazon-azucar
+![Logo de la app](https://imgur.com/a/FAzSkCb)
