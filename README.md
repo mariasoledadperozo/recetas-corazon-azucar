@@ -16,7 +16,10 @@ Permite las acciones de agregar, obtener, editar, eliminar y filtrar.
 <h2>Instalación</h2>
 <hr/>
 <ol>
-  <li>Clonar repositorio</li>
+  <li>Clonar repositorio<br/>
+       ```bash
+   git clone https://github.com/usuario/recetas-corazon-azucar.git
+  </li>
   <li>Configura la base de datos en <i>application.properties</i></li>
   <li>Ejecuta la app</li>
 </ol>
