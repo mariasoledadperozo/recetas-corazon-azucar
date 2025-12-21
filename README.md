@@ -20,3 +20,9 @@ Permite las acciones de agregar, obtener, editar, eliminar y filtrar.
   <li>Configura la base de datos en <i>application.properties</i></li>
   <li>Ejecuta la app</li>
 </ol>
+
+<h2>Endpoints de la API</h2>
+<hr/>
+<b>GET</b> -> '/v1/api/recetas'
+<b>GET by ID</b> -> '/v1/api/recetas/{id}'
+<b>POST</b> -> '/v1/api/recetas/crear'
