@@ -26,3 +26,18 @@ Permite las acciones de agregar, obtener, editar, eliminar y filtrar.
 <b>GET</b> -> '/v1/api/recetas' <br/>
 <b>GET by ID</b> -> '/v1/api/recetas/{id}' <br/>
 <b>POST</b> -> '/v1/api/recetas/crear' <br/>
+<b>PUT</b> -> '/v1/api/recetas/editar/{id}' <br/>
+<b>DELETE</b> -> '/v1/api/recetas/delete/{id}' <br/>
+<b>GET by filtro</b> -> '/v1/api/recetas/filtrar?etiquetas=hipertension&dificultad=facil&idioma=ES' <br/> 
+
+<h2>JSON</h2>
+<hr/>
+{
+  "tituloReceta": "Ensalada baja en sodio",
+  "ingredientesReceta": "Lechuga, tomate, pepino",
+  "descReceta": "Paso a paso",
+  "idiomaReceta": "ES",
+  "etiquetasReceta": "hipertension,diabetes",
+  "dificultadReceta": "facil",
+  "fotoReceta": "https://ejemplo.com/foto.jpg"
+}
